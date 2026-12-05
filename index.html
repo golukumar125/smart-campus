@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Smart Campus | Student Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Smart Campus home">
+        <span class="brand-mark">SC</span><span>Smart<span class="brand-light">Campus</span></span>
+      </a>
+      <div class="profile-mini">
+        <div class="avatar" id="sideAvatar">ST</div>
+        <div><strong id="sideName">Student</strong><small id="sideRole">Student Portal</small></div>
+      </div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="attendance"><span>◷</span> Attendance</button>
+        <button class="nav-link" data-page="assignments"><span>▤</span> Assignments</button>
+        <button class="nav-link" data-page="timetable"><span>▦</span> Timetable</button>
+        <button class="nav-link" data-page="notices"><span>◉</span> Notice Board</button>
+        <button class="nav-link" data-page="profile"><span>♙</span> My Profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Need help?</strong><p>Contact your college administrator for support.</p></div>
+        <button class="nav-link logout" id="logoutBtn"><span>↪</span> Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div><span class="eyebrow">STUDENT PORTAL</span><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><div class="top-avatar" id="topAvatar">ST</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-banner">
+          <div><span class="eyebrow light">YOUR CAMPUS, CONNECTED</span><h2>Welcome back, <span id="welcomeName">Student</span> 👋</h2><p>Here’s what’s happening with your academics today.</p></div>
+          <div class="banner-art" aria-hidden="true">✦</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">◷</div><span class="stat-label">Attendance</span><strong id="attendanceStat">86%</strong><small class="positive">On track this semester</small></article>
+          <article class="stat-card"><div class="stat-icon blue">▤</div><span class="stat-label">Assignments</span><strong id="assignmentStat">3</strong><small>Pending submissions</small></article>
+          <article class="stat-card"><div class="stat-icon orange">◉</div><span class="stat-label">New notices</span><strong id="noticeStat">2</strong><small>Latest campus updates</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><span class="stat-label">Completed</span><strong id="completedStat">5</strong><small>Assignments completed</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><span class="eyebrow">KEEP LEARNING</span><h3>Upcoming assignments</h3></div><button class="text-btn" data-goto="assignments">View all →</button></div><div id="dashboardAssignments" class="assignment-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><span class="eyebrow">CAMPUS UPDATES</span><h3>Latest notices</h3></div><button class="text-btn" data-goto="notices">View all →</button></div><div id="dashboardNotices" class="notice-list"></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-attendance">
+        <div class="section-intro"><div><span class="eyebrow">ACADEMIC TRACKER</span><h2>Your attendance</h2><p>Keep track of your class participation.</p></div></div>
+        <div class="attendance-overview panel"><div><span class="eyebrow">OVERALL ATTENDANCE</span><div class="big-number" id="attendanceBig">86%</div><p class="muted">Sample data for project demonstration</p></div><div class="progress-wrap"><div class="progress-label"><span>Attendance progress</span><strong id="attendanceProgressLabel">86%</strong></div><div class="progress"><span id="attendanceProgress" style="width:86%"></span></div><small class="muted">Target attendance: 75%</small></div></div>
+        <div class="panel"><div class="panel-heading"><div><span class="eyebrow">SUBJECT-WISE</span><h3>Attendance summary</h3></div></div><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Present</th><th>Total classes</th><th>Attendance</th><th>Status</th></tr></thead><tbody id="attendanceRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-assignments">
+        <div class="section-intro"><div><span class="eyebrow">STAY ON TOP OF YOUR WORK</span><h2>Assignments</h2><p>Review your tasks and mark them as completed.</p></div></div>
+        <div class="filter-row"><span class="muted" id="assignmentCount">Your tasks</span><select id="assignmentFilter" aria-label="Filter assignments"><option value="all">All assignments</option><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
+        <div class="panel"><div id="allAssignments" class="assignment-list roomy"></div></div>
+      </section>
+
+      <section class="page" id="page-timetable">
+        <div class="section-intro"><div><span class="eyebrow">PLAN YOUR DAY</span><h2>Class timetable</h2><p>A sample weekly schedule for your semester.</p></div></div>
+        <div class="panel"><div class="table-wrap"><table class="timetable"><thead><tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead><tbody id="timetableRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-notices">
+        <div class="section-intro"><div><span class="eyebrow">WHAT'S HAPPENING</span><h2>Notice board</h2><p>Important announcements and campus updates.</p></div></div>
+        <div id="allNotices" class="notice-grid"></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="section-intro"><div><span class="eyebrow">YOUR INFORMATION</span><h2>My profile</h2><p>Update your student details for this demo.</p></div></div>
+        <div class="panel profile-panel"><div class="profile-header"><div class="avatar large" id="profileAvatar">ST</div><div><h3 id="profileHeading">Student Name</h3><p class="muted">B.Tech • Student</p></div></div><form id="profileForm" class="profile-form"><label>Full name<input id="fullName" required maxlength="60"></label><label>Email address<input id="email" type="email" required></label><label>Course<input id="course" value="B.Tech"></label><label>Semester<input id="semester" value="8th Semester"></label><label>Roll number<input id="roll" value="BTECH-2026"></label><button class="primary-btn" type="submit">Save profile</button></form></div>
+      </section>
+
+      <footer>© 2026 Smart Campus Student Portal <span>Built for academic project demonstration</span></footer>
+    </main>
+  </div>
+
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <div class="login-brand"><span class="brand-mark">SC</span><span>Smart<span class="brand-light">Campus</span></span></div>
+      <span class="eyebrow">WELCOME TO YOUR CAMPUS</span><h1>Sign in to continue</h1><p class="muted">Use the demo account or create a profile on this device.</p>
+      <form id="loginForm"><label>Email address<input id="loginEmail" type="email" value="student@demo.com" required></label><label>Password<input id="loginPassword" type="password" value="student123" required></label><button class="primary-btn full" type="submit">Sign in →</button></form>
+      <p class="demo-note">Demo login: student@demo.com / student123</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
